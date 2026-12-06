@@ -3,168 +3,939 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AstraVerse Pro</title>
-
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<title>AstraVerse Pro | Powered by AstraVerse X</title>
+<meta name="description" content="AstraVerse Pro - Play, compete and explore a universe of games. Powered by AstraVerse X.">
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family: Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#080b14;
+  --card:#101727;
+  --text:#f5f7ff;
+  --muted:#9aa8bd;
+  --cyan:#00e5ff;
+  --purple:#9b5cff;
+  --border:rgba(255,255,255,.10);
 }
 
-/* Background */
-body{
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    color:white;
-    text-align:center;
+* {margin:0;padding:0;box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  transition:.3s;
 }
 
-/* Navbar */
-nav{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:15px;
-    background: rgba(0,0,0,0.6);
-    position: sticky;
-    top:0;
+body.light {
+  --bg:#eef3fa;
+  --card:#ffffff;
+  --text:#101827;
+  --muted:#56657a;
+  --border:rgba(0,0,0,.12);
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.3s;
+a {color:inherit;text-decoration:none}
+button {font-family:inherit;cursor:pointer}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(8,11,20,.91);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
 }
 
-nav a:hover{
-    color:#00f7ff;
+body.light header {background:rgba(238,243,250,.93)}
+
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:18px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
 }
 
-/* Title */
-h1{
-    font-family: 'Orbitron', sans-serif;
-    font-size:60px;
-    margin-top:30px;
-    color:#00f7ff;
-    text-shadow:0 0 20px #00f7ff, 0 0 40px #00f7ff;
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-/* Subtitle */
-p{
-    margin:15px;
-    font-size:18px;
+.logo span {color:var(--cyan)}
+
+.navlinks {
+  display:flex;
+  align-items:center;
+  gap:25px;
 }
 
-/* Button */
-button{
-    padding:12px 25px;
-    margin:10px;
-    border:none;
-    border-radius:10px;
-    background:#00f7ff;
-    color:black;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
+.navlinks a {
+  color:var(--muted);
+  font-size:13px;
+  font-weight:600;
 }
 
-button:hover{
-    background:#00c3cc;
-    transform:scale(1.05);
+.navlinks a:hover {color:var(--cyan)}
+
+.nav-actions {display:flex;gap:9px;align-items:center}
+
+.icon-btn {
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px;
+  border-radius:10px;
 }
 
-/* Game Section */
-#games{
-    margin-top:40px;
+.menu-btn {display:none}
+
+.hero {
+  min-height:590px;
+  padding:100px 22px 80px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 20% 30%,rgba(0,229,255,.13),transparent 40%),
+    radial-gradient(ellipse at 80% 60%,rgba(155,92,255,.17),transparent 45%);
 }
 
-.game-card{
-    display:inline-block;
-    padding:20px;
-    margin:15px;
-    background:rgba(255,255,255,0.1);
-    border-radius:15px;
-    transition:0.3s;
+.hero-content {max-width:850px}
+
+.tag {
+  display:inline-block;
+  border:1px solid rgba(0,229,255,.35);
+  background:rgba(0,229,255,.07);
+  color:var(--cyan);
+  border-radius:30px;
+  padding:9px 17px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1px;
+  margin-bottom:25px;
 }
 
-.game-card:hover{
-    transform:translateY(-5px);
+.hero h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(38px,7vw,76px);
+  line-height:1.18;
+  margin-bottom:20px;
 }
 
-/* Footer */
-footer{
-    margin-top:50px;
-    padding:20px;
-    background: rgba(0,0,0,0.6);
+.gradient {
+  background:linear-gradient(90deg,#00e5ff,#9b5cff);
+  -webkit-background-clip:text;
+  color:transparent;
 }
 
-/* Responsive */
-@media(max-width:600px){
-    h1{
-        font-size:35px;
-    }
+.hero p {
+  color:var(--muted);
+  max-width:620px;
+  margin:0 auto 30px;
+  line-height:1.8;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 25px;
+  border-radius:10px;
+  border:none;
+  font-weight:800;
+  font-size:13px;
+  transition:.25s;
+}
+
+.btn:hover {transform:translateY(-3px)}
+
+.primary {
+  background:linear-gradient(100deg,#00d9f5,#8260ff);
+  color:#050b16;
+  box-shadow:0 5px 25px rgba(0,229,255,.19);
+}
+
+.secondary {
+  border:1px solid var(--border);
+  color:var(--text);
+  background:var(--card);
+  margin-left:8px;
+}
+
+section {
+  padding:85px 22px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-head h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,4vw,35px);
+  margin-bottom:12px;
+}
+
+.section-head p {color:var(--muted);font-size:14px}
+
+.games-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.game-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.game-card:hover {
+  transform:translateY(-7px);
+  border-color:var(--cyan);
+  box-shadow:0 10px 35px rgba(0,229,255,.09);
+}
+
+.game-art {
+  height:155px;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  background:linear-gradient(135deg,rgba(0,229,255,.13),rgba(155,92,255,.18));
+}
+
+.game-info {padding:21px}
+
+.game-info h3 {font-size:17px;margin-bottom:8px}
+.game-info p {font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px}
+
+.play-btn {
+  background:rgba(0,229,255,.1);
+  border:1px solid rgba(0,229,255,.35);
+  color:var(--cyan);
+  padding:11px 17px;
+  border-radius:8px;
+  font-weight:700;
+  width:100%;
+}
+
+.play-btn:hover {background:var(--cyan);color:#06101a}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:45px;
+}
+
+.stat {
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px 10px;
+}
+
+.stat h3 {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+  font-size:27px;
+}
+
+.stat p {color:var(--muted);font-size:12px;margin-top:8px}
+
+.leaderboard {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.leader-row {
+  display:grid;
+  grid-template-columns:60px 1fr 100px;
+  padding:17px 20px;
+  border-bottom:1px solid var(--border);
+  font-size:14px;
+}
+
+.leader-row:last-child {border:0}
+.leader-row span:last-child {text-align:right;color:var(--cyan)}
+
+.about-box {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+}
+
+.about-box p {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:750px;
+  margin:15px auto;
+}
+
+.brand-x {
+  color:var(--purple);
+  font-family:Orbitron,sans-serif;
+  font-weight:800;
+}
+
+.contact-box {
+  text-align:center;
+  padding:35px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+
+footer {
+  padding:30px 20px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+footer strong {color:var(--cyan)}
+
+.modal {
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(0,0,0,.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:15px;
+}
+
+.modal.active {display:flex}
+
+.modal-box {
+  width:100%;
+  max-width:480px;
+  background:#101727;
+  color:white;
+  border:1px solid rgba(0,229,255,.3);
+  border-radius:18px;
+  padding:25px;
+  position:relative;
+  text-align:center;
+}
+
+.close {
+  position:absolute;
+  right:17px;
+  top:12px;
+  font-size:24px;
+  background:none;
+  border:0;
+  color:white;
+}
+
+.modal-box h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:20px;
+  margin:15px 0;
+}
+
+.game-status {color:#00e5ff;margin:15px 0;font-size:14px}
+
+.board {
+  display:grid;
+  grid-template-columns:repeat(3,85px);
+  gap:8px;
+  justify-content:center;
+  margin:20px auto;
+}
+
+.cell {
+  width:85px;
+  height:85px;
+  background:#1b2940;
+  border:1px solid #30435d;
+  border-radius:10px;
+  color:#00e5ff;
+  font-size:32px;
+  font-weight:800;
+}
+
+.cell:disabled {opacity:1}
+
+.game-input {
+  background:#1b2940;
+  border:1px solid #40516b;
+  color:white;
+  border-radius:8px;
+  padding:13px;
+  width:100%;
+  margin:10px 0;
+  outline:none;
+}
+
+.game-message {font-size:13px;color:#b5c5d9;margin:12px}
+
+.modal-action {
+  background:linear-gradient(100deg,#00d9f5,#8260ff);
+  border:0;
+  border-radius:8px;
+  padding:12px 20px;
+  font-weight:800;
+  margin-top:10px;
+  color:#06101a;
+}
+
+@media(max-width:800px) {
+  .games-grid {grid-template-columns:repeat(2,1fr)}
+  .navlinks {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    background:var(--card);
+    padding:25px;
+    flex-direction:column;
+    border-bottom:1px solid var(--border);
+  }
+  .navlinks.show {display:flex}
+  .menu-btn {display:block}
+}
+
+@media(max-width:550px) {
+  .games-grid {grid-template-columns:1fr}
+  .stats {grid-template-columns:1fr}
+  .hero {min-height:520px;padding-top:75px}
+  .logo {font-size:16px}
+  .about-box {padding:25px 17px}
+  .leader-row {grid-template-columns:40px 1fr 75px;padding:15px 12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <a href="#">Home</a>
-    <a href="#games">Games</a>
-    <a href="#about">About</a>
-</nav>
+<header>
+  <nav class="nav">
+    <a href="#home" class="logo">ASTRAVERSE<span> PRO</span></a>
 
-<!-- HERO -->
-<h1>ASTRAVERSE PRO</h1>
-<p>Play exciting games, beat high scores, and challenge your friends!</p>
-
-<button onclick="document.getElementById('games').scrollIntoView()">🎮 Start Playing</button>
-
-<!-- GAMES -->
-<div id="games">
-    <h2>🔥 Games</h2>
-
-    <div class="game-card">
-        <h3>Tic Tac Toe</h3>
-        <button onclick="alert('Game Coming / Already Added')">Play</button>
+    <div class="navlinks" id="navlinks">
+      <a href="#home">Home</a>
+      <a href="#games">Games</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
     </div>
 
-    <div class="game-card">
-        <h3>Number Guessing</h3>
-        <button onclick="alert('Game Coming / Already Added')">Play</button>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
+      <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Open menu">☰</button>
     </div>
+  </nav>
+</header>
 
-    <div class="game-card">
-        <h3>Car Racing</h3>
-        <button onclick="alert('Game Coming / Already Added')">Play</button>
-    </div>
-</div>
+<main>
 
-<!-- ABOUT -->
-<div id="about">
-    <h2>About AstraVerse Pro</h2>
+<div class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">POWERED BY ASTRAVERSE X</span>
+    <h1>WELCOME TO<br><span class="gradient">ASTRAVERSE PRO</span></h1>
     <p>
-        AstraVerse Pro is a free online gaming platform where you can play fun games,
-        compete with friends, and enjoy an exciting gaming experience.
+      Enter a new dimension of gaming. Play exciting games,
+      challenge yourself and build your own gaming journey.
     </p>
+    <a href="#games" class="btn primary">EXPLORE GAMES →</a>
+    <a href="#about" class="btn secondary">DISCOVER MORE</a>
+  </div>
 </div>
 
-<!-- FOOTER -->
+<section id="games">
+  <div class="section-head">
+    <h2>EXPLORE <span class="gradient">GAMES</span></h2>
+    <p>Choose your challenge. Start playing.</p>
+  </div>
+
+  <div class="games-grid">
+
+    <div class="game-card">
+      <div class="game-art">⭕</div>
+      <div class="game-info">
+        <h3>Tic Tac Toe</h3>
+        <p>Challenge the computer in this classic strategy game.</p>
+        <button class="play-btn" onclick="openGame('tic')">PLAY NOW →</button>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art">🔢</div>
+      <div class="game-info">
+        <h3>Number Guessing</h3>
+        <p>Guess the secret number using logic and clues.</p>
+        <button class="play-btn" onclick="openGame('number')">PLAY NOW →</button>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art">⚡</div>
+      <div class="game-info">
+        <h3>Reaction Challenge</h3>
+        <p>Test your reaction speed in this quick challenge.</p>
+        <button class="play-btn" onclick="openGame('reaction')">PLAY NOW →</button>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art">🏎️</div>
+      <div class="game-info">
+        <h3>Car Racing</h3>
+        <p>A racing game experience is coming soon.</p>
+        <button class="play-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art">🧩</div>
+      <div class="game-info">
+        <h3>Memory Challenge</h3>
+        <p>Challenge your memory and concentration.</p>
+        <button class="play-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+    <div class="game-card">
+      <div class="game-art">🚀</div>
+      <div class="game-info">
+        <h3>Space Adventure</h3>
+        <p>Explore a futuristic gaming universe.</p>
+        <button class="play-btn" onclick="comingSoon()">COMING SOON</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>06</h3>
+      <p>GAMES IN THE PLATFORM</p>
+    </div>
+    <div class="stat">
+      <h3>∞</h3>
+      <p>GAMING POSSIBILITIES</p>
+    </div>
+    <div class="stat">
+      <h3>01</h3>
+      <p>GAMING UNIVERSE</p>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard">
+  <div class="section-head">
+    <h2>GLOBAL <span class="gradient">LEADERBOARD</span></h2>
+    <p>Top scores saved on this browser.</p>
+  </div>
+
+  <div class="leaderboard" id="leaderboardList">
+    <div class="leader-row">
+      <strong>#</strong><strong>PLAYER</strong><strong>SCORE</strong>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <h2>ABOUT <span class="gradient">US</span></h2>
+    <p>Two brands. One vision of technology and gaming.</p>
+  </div>
+
+  <div class="about-box">
+    <h2 style="font-family:Orbitron">ASTRAVERSE PRO</h2>
+    <p>
+      AstraVerse Pro is a gaming platform designed to bring
+      entertainment, challenges and interactive experiences
+      together in one place.
+    </p>
+    <p>
+      <span class="brand-x">POWERED BY ASTRAVERSE X</span>
+    </p>
+    <p>
+      AstraVerse X is the technology brand behind the
+      AstraVerse ecosystem, with a vision to develop
+      innovative digital products and platforms.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <h2>GET IN <span class="gradient">TOUCH</span></h2>
+    <p>Have a suggestion or want to share feedback?</p>
+  </div>
+
+  <div class="contact-box">
+    <h3>Contact AstraVerse Pro</h3>
+    <p style="color:var(--muted);margin:15px 0">
+      We would love to hear your feedback.
+    </p>
+    <a class="btn primary" href="mailto:apoorv8035@gmail.com">
+      CONTACT US
+    </a>
+  </div>
+</section>
+
+</main>
+
 <footer>
-    <p>© 2026 AstraVerse Pro | Created by Apoorv 🚀</p>
+  <strong>ASTRAVERSE PRO</strong><br>
+  Powered by <strong>ASTRAVERSE X</strong><br>
+  © <span id="year"></span> AstraVerse X. All rights reserved.<br>
+  <a href="#about">About</a> |
+  <a href="#contact">Contact</a> |
+  <a href="#" onclick="showPrivacy(event)">Privacy Policy</a>
 </footer>
 
+<!-- GAME MODAL -->
+
+<div class="modal" id="gameModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeGame()">×</button>
+    <div id="gameContent"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let currentGame = "";
+let numberSecret = 0;
+let attempts = 0;
+let reactionStart = 0;
+let reactionTimer = null;
+let reactionReady = false;
+let board = ["","","","","","","","",""];
+let gameOver = false;
+
+$("year").textContent = new Date().getFullYear();
+
+function toggleMenu() {
+  $("navlinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".navlinks a").forEach(a => {
+  a.addEventListener("click", () => $("navlinks").classList.remove("show"));
+});
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "avTheme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+}
+
+if(localStorage.getItem("avTheme") === "light") {
+  document.body.classList.add("light");
+}
+
+function openGame(type) {
+  currentGame = type;
+  $("gameModal").classList.add("active");
+
+  if(type === "tic") showTicTacToe();
+  if(type === "number") showNumberGame();
+  if(type === "reaction") showReactionGame();
+}
+
+function closeGame() {
+  $("gameModal").classList.remove("active");
+  clearTimeout(reactionTimer);
+  reactionReady = false;
+}
+
+function comingSoon() {
+  alert("This game is coming soon to AstraVerse Pro!");
+}
+
+// TIC TAC TOE
+
+function showTicTacToe() {
+  board = ["","","","","","","","",""];
+  gameOver = false;
+
+  $("gameContent").innerHTML = `
+    <h2>TIC TAC TOE</h2>
+    <p class="game-message">You are X. Computer is O.</p>
+    <div class="board" id="ticBoard"></div>
+    <div class="game-status" id="ticStatus">Your turn!</div>
+    <button class="modal-action" onclick="showTicTacToe()">RESTART</button>
+  `;
+
+  renderBoard();
+}
+
+function renderBoard() {
+  const boardElement = $("ticBoard");
+  boardElement.innerHTML = "";
+
+  board.forEach((value,index) => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    cell.textContent = value;
+    cell.disabled = !!value || gameOver;
+    cell.onclick = () => playerMove(index);
+    boardElement.appendChild(cell);
+  });
+}
+
+const winLines = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+function getWinner(b) {
+  for(const line of winLines) {
+    const [a,c,d] = line;
+    if(b[a] && b[a] === b[c] && b[a] === b[d]) {
+      return b[a];
+    }
+  }
+  return null;
+}
+
+function finishTic(winner) {
+  gameOver = true;
+
+  if(winner === "X") {
+    $("ticStatus").textContent = "You won! +10 points";
+    saveScore("Tic Tac Toe",10);
+  } else if(winner === "O") {
+    $("ticStatus").textContent = "Computer wins! Try again.";
+  } else {
+    $("ticStatus").textContent = "It's a draw!";
+  }
+  renderBoard();
+}
+
+function playerMove(index) {
+  if(board[index] || gameOver) return;
+
+  board[index] = "X";
+  renderBoard();
+
+  if(getWinner(board)) return finishTic("X");
+  if(board.every(Boolean)) return finishTic(null);
+
+  $("ticStatus").textContent = "Computer is thinking...";
+
+  setTimeout(() => {
+    if(gameOver) return;
+
+    let choices = board
+      .map((v,i) => v === "" ? i : -1)
+      .filter(i => i !== -1);
+
+    const move = choices[Math.floor(Math.random()*choices.length)];
+    board[move] = "O";
+    renderBoard();
+
+    if(getWinner(board)) return finishTic("O");
+    if(board.every(Boolean)) return finishTic(null);
+
+    $("ticStatus").textContent = "Your turn!";
+  },400);
+}
+
+// NUMBER GUESSING
+
+function showNumberGame() {
+  numberSecret = Math.floor(Math.random()*100)+1;
+  attempts = 0;
+
+  $("gameContent").innerHTML = `
+    <h2>NUMBER GUESSING</h2>
+    <p class="game-message">Guess a number between 1 and 100.</p>
+    <input class="game-input" id="guessInput" type="number"
+      min="1" max="100" placeholder="Enter your guess">
+    <button class="modal-action" onclick="checkGuess()">SUBMIT GUESS</button>
+    <p class="game-status" id="guessStatus">You have 10 attempts.</p>
+    <button class="modal-action" onclick="showNumberGame()">RESTART</button>
+  `;
+}
+
+function checkGuess() {
+  const input = $("guessInput");
+  const value = Number(input.value);
+
+  if(!Number.isInteger(value) || value < 1 || value > 100) {
+    $("guessStatus").textContent = "Enter a number from 1 to 100.";
+    return;
+  }
+
+  attempts++;
+
+  if(value === numberSecret) {
+    $("guessStatus").textContent =
+      "Correct! You won in " + attempts + " attempts. +10 points";
+    saveScore("Number Guessing",10);
+    input.disabled = true;
+  } else if(attempts >= 10) {
+    $("guessStatus").textContent =
+      "Game over! The number was " + numberSecret;
+    input.disabled = true;
+  } else {
+    $("guessStatus").textContent =
+      (value < numberSecret ? "Too low!" : "Too high!") +
+      " Attempts left: " + (10-attempts);
+  }
+
+  input.value = "";
+}
+
+// REACTION CHALLENGE
+
+function showReactionGame() {
+  clearTimeout(reactionTimer);
+  reactionReady = false;
+
+  $("gameContent").innerHTML = `
+    <h2>REACTION CHALLENGE</h2>
+    <p class="game-message">Wait for the green signal, then click!</p>
+    <button id="reactionArea" class="modal-action"
+      style="width:100%;height:150px;background:#27364c;color:white"
+      onclick="reactionClick()">
+      START CHALLENGE
+    </button>
+    <p class="game-status" id="reactionStatus">Ready?</p>
+  `;
+}
+
+function reactionClick() {
+  const area = $("reactionArea");
+
+  if(!reactionReady) {
+    if(area.dataset.waiting === "yes") {
+      clearTimeout(reactionTimer);
+      area.dataset.waiting = "no";
+      area.textContent = "Too early! Try again.";
+      $("reactionStatus").textContent = "Wait for green next time.";
+      return;
+    }
+
+    area.dataset.waiting = "yes";
+    area.textContent = "WAIT FOR GREEN...";
+    area.style.background = "#b7791f";
+
+    reactionTimer = setTimeout(() => {
+      reactionReady = true;
+      reactionStart = performance.now();
+      area.textContent = "CLICK NOW!";
+      area.style.background = "#15803d";
+    },1000+Math.random()*3000);
+
+  } else {
+    const time = Math.round(performance.now()-reactionStart);
+    reactionReady = false;
+    area.dataset.waiting = "no";
+    area.textContent = time + " ms";
+    area.style.background = "#27364c";
+    $("reactionStatus").textContent = "Your reaction time: "+time+" ms";
+
+    if(time < 500) saveScore("Reaction Challenge",10);
+  }
+}
+
+// LEADERBOARD
+
+function saveScore(game,points) {
+  const player = localStorage.getItem("avPlayer") ||
+    prompt("Enter your player name:") || "Player";
+
+  localStorage.setItem("avPlayer",player.slice(0,20));
+
+  const scores = JSON.parse(
+    localStorage.getItem("avScores") || "[]"
+  );
+
+  scores.push({
+    name:player.slice(0,20),
+    game,
+    score:points,
+    date:Date.now()
+  });
+
+  scores.sort((a,b) => b.score-a.score);
+  localStorage.setItem("avScores",JSON.stringify(scores.slice(0,10)));
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const scores = JSON.parse(
+    localStorage.getItem("avScores") || "[]"
+  );
+
+  const list = $("leaderboardList");
+  list.innerHTML = `
+    <div class="leader-row">
+      <strong>#</strong><strong>PLAYER</strong><strong>SCORE</strong>
+    </div>
+  `;
+
+  if(scores.length === 0) {
+    list.innerHTML += `
+      <div class="leader-row">
+        <span>-</span><span>No scores yet</span><span>0</span>
+      </div>`;
+    return;
+  }
+
+  scores.forEach((item,index) => {
+    const row = document.createElement("div");
+    row.className = "leader-row";
+
+    const rank = document.createElement("strong");
+    rank.textContent = index+1;
+
+    const name = document.createElement("span");
+    name.textContent = item.name + " · " + item.game;
+
+    const score = document.createElement("strong");
+    score.textContent = item.score;
+
+    row.append(rank,name,score);
+    list.appendChild(row);
+  });
+}
+
+function showPrivacy(event) {
+  event.preventDefault();
+  alert(
+    "Privacy Policy\\n\\n" +
+    "AstraVerse Pro stores game scores and theme preferences " +
+    "locally in your browser. This demo does not use a server " +
+    "account system. Your locally stored data can be cleared " +
+    "through your browser settings. Contact us for privacy questions."
+  );
+}
+
+renderLeaderboard();
+
+</script>
 </body>
 </html>
-
-
-
-  
